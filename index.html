@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD Emergency Hub - 5 Major Districts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #004d33;
+            --accent-green: #00c853;
+            --bg-color: #f0f4f2;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --text-sub: #666;
+            --shadow: rgba(0,0,0,0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-sub: #b0b0b0;
+            --shadow: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: 0.3s; }
+        body { font-family: 'Poppins', 'Hind Siliguri', sans-serif; background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
+
+        header { 
+            background: linear-gradient(135deg, var(--primary-green) 0%, #006b47 100%);
+            color: white; padding-bottom: 60px; text-align: center;
+        }
+
+        .top-nav { display: flex; justify-content: space-between; padding: 15px 5%; align-items: center; }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-area img { width: 35px; }
+
+        .nav-btns { display: flex; gap: 10px; }
+        .icon-btn {
+            background: rgba(255,255,255,0.15); border: none; color: white; width: 40px; height: 40px;
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+
+        .filter-wrapper { max-width: 1000px; margin: -25px auto 25px; padding: 0 20px; text-align: center; }
+        .category-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+        
+        .cat-btn, .loc-select {
+            background: var(--card-bg); border: none; padding: 12px 20px; border-radius: 30px;
+            box-shadow: 0 5px 15px var(--shadow); cursor: pointer; font-weight: 600; color: var(--text-main);
+            display: flex; align-items: center; gap: 8px; font-family: inherit;
+        }
+        .cat-btn.active { background: var(--accent-green); color: white; }
+
+        .search-area { max-width: 600px; margin: 0 auto 30px; padding: 0 20px; }
+        .search-box {
+            background: var(--card-bg); border: none; padding: 15px 25px; width: 100%; color: var(--text-main);
+            border-radius: 40px; box-shadow: 0 5px 20px var(--shadow); outline: none; font-size: 1.1rem;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 25px; }
+
+        .card { 
+            background: var(--card-bg); border-radius: 20px; padding: 25px; position: relative;
+            box-shadow: 0 10px 30px var(--shadow); border-left: 6px solid #ccc;
+        }
+        .card.Police { border-left-color: #1976d2; }
+        .card.Health { border-left-color: #e53935; }
+        .card.Fire { border-left-color: #fb8c00; }
+        
+        .icon-box { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; font-size: 22px; }
+        .Police .icon-box { background: rgba(25, 118, 210, 0.1); color: #1976d2; }
+        .Health .icon-box { background: rgba(229, 57, 53, 0.1); color: #e53935; }
+        .Fire .icon-box { background: rgba(251, 140, 0, 0.1); color: #fb8c00; }
+
+        .phone-num { font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 15px; }
+        .tag-row { display: flex; gap: 8px; margin-bottom: 15px; }
+        .tag { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; background: rgba(0,0,0,0.05); color: var(--text-sub); }
+
+        .btn-group { display: flex; gap: 8px; }
+        .btn-act { flex: 1; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 0.9rem; }
+        .btn-copy { background: #444; color: white; }
+        .btn-call { background: var(--accent-green); color: white; }
+        .btn-share { background: #075e54; color: white; width: 45px; flex: none; }
+
+       .about-overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.7); 
+            backdrop-filter: blur(8px); 
+            z-index: 3000; 
+            align-items: center;
+            justify-content: center;
+        }
+        .about-content { 
+            background: var(--card-bg); 
+            width: 90%; 
+            max-width: 500px; 
+            border-radius: 24px; 
+            padding: 40px 30px; 
+            text-align: center; 
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .about-logo { width: 70px; margin-bottom: 20px; }
+        .about-title { font-size: 2rem; font-weight: 800; color: #2d3436; margin-bottom: 25px; }
+        .about-desc { font-size: 1.1rem; line-height: 1.6; color: #636e72; margin-bottom: 20px; }
+        .about-desc b { color: #2d3436; }
+        .objective-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: #2d3436;
+            font-weight: 600;
+        }
+        .objective-box i { color: #00c853; font-size: 1.2rem; }
+        .modal-close-btn { 
+            position: absolute; top: 20px; right: 20px; 
+            font-size: 24px; color: #b2bec3; cursor: pointer; 
+        }
+        .dev-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #636e72;
+            font-size: 0.95rem;
+        }
+        .dev-names { font-weight: 800; color: #2d3436; margin-top: 5px; text-transform: uppercase; }
+        .heart-icon { color: #e74c3c; margin: 0 4px; }
+
+        @media (max-width: 600px) { .phone-num { font-size: 1.5rem; } .about-title { font-size: 1.6rem; } }
+        @media (max-width: 600px) { .phone-num { font-size: 1.5rem; } }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <div class="top-nav">
+            <div class="logo-area">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Government_Seal_of_Bangladesh.svg" alt="Logo">
+                <span style="font-weight: 800;">EMERGENCY HUB</span>
+            </div>
+            <div class="nav-btns">
+                <button class="icon-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i></button>
+                <button class="icon-btn" onclick="toggleModal(true)"><i class="fas fa-info-circle"></i></button>
+            </div>
+        </div>
+        <div style="padding: 10px 0;">
+        <h1>বাংলাদেশের সকল জরুরি সেবা</h1>
+            <p>আপনার প্রয়োজনীয় সেবাটি দ্রুত খুঁজে নিন</p>
+        </div>
+    </header>
+
+    <div class="filter-wrapper">
+        <div class="category-bar">
+            <button class="cat-btn active" onclick="filterCat('all', this)">সব</button>
+            <button class="cat-btn" onclick="filterCat('Police', this)">পুলিশ</button>
+            <button class="cat-btn" onclick="filterCat('Health', this)">হাসপাতাল</button>
+            <button class="cat-btn" onclick="filterCat('Fire', this)">ফায়ার</button>
+            <select class="loc-select" id="locFilter" onchange="renderCards()">
+                <option value="all">সকল জেলা (All Districts)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="search-area">
+        <input type="text" class="search-box" id="searchInp" placeholder="সেবার নাম বা জেলা লিখুন..." onkeyup="renderCards()">
+    </div>
+
+    <main class="container">
+        <div class="grid" id="serviceGrid"></div>
+    </main>
+
+    <div id="aboutModal" class="about-overlay">
+        <div class="about-content">
+            <i class="fas fa-times modal-close-btn" onclick="toggleModal(false)"></i>
+            
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Government_Seal_of_Bangladesh.svg" class="about-logo" alt="Gov Logo">
+            
+            <h2 class="about-title">About This Project</h2>
+            
+            <p class="about-desc">
+                <b>Emergency Hub</b> হলো বাংলাদেশের সকল জেলার জরুরি সেবা ও নম্বরগুলোকে এক জায়গায় নিয়ে আসার একটি ক্ষুদ্র প্রয়াস।
+            </p>
+
+            <div class="objective-box">
+                <i class="fas fa-check-circle"></i>
+                <span><b>উদ্দেশ্য:</b> বিপদের সময় দ্রুত সঠিক নম্বর খুঁজে পেতে সাহায্য করা।</span>
+            </div>
+
+            <div class="dev-footer">
+                Developed with <i class="fas fa-heart heart-icon"></i> by
+                <div class="dev-names">MD ABU SAYED & Mizanul Karim Saieem</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ৫টি প্রধান জেলা
+        const districtList = [
+            { id: "Dhaka", bn: "ঢাকা" },
+            { id: "Ctg", bn: "চট্টগ্রাম" },
+            { id: "Rajshahi", bn: "রাজশাহী" },
+            { id: "Sylhet", bn: "সিলেট" },
+            { id: "Khulna", bn: "খুলনা" }
+        ];
+
+        // জরুরি সার্ভিস নম্বরসমূহ
+        const allServices = [
+            // --- জাতীয় (National) ---
+            { title: "জাতীয় জরুরি সেবা", num: "999", type: "Police", loc: "all", cat: "জাতীয়", icon: "fa-phone-volume" },
+            { title: "স্বাস্থ্য বাতায়ন", num: "16263", type: "Health", loc: "all", cat: "জাতীয়", icon: "fa-hospital-user" },
+            { title: "নারী ও শিশু নির্যাতন", num: "109", type: "Police", loc: "all", cat: "জাতীয়", icon: "fa-female" },
+
+            // --- ঢাকা (Dhaka) ---
+            { title: "ডিএমপি কন্ট্রোল রুম", num: "01320001299", type: "Police", loc: "Dhaka", cat: "পুলিশ", icon: "fa-shield-alt" },
+            { title: "ডিবি কন্ট্রোল রুম (ঢাকা)", num: "01713373194", type: "Police", loc: "Dhaka", cat: "পুলিশ", icon: "fa-user-secret" },
+            { title: "ঢাকা মেডিকেল (DMCH)", num: "0255165088", type: "Health", loc: "Dhaka", cat: "হাসপাতাল", icon: "fa-ambulance" },
+            { title: "মিটফোর্ড হাসপাতাল", num: "0247119251", type: "Health", loc: "Dhaka", cat: "হাসপাতাল", icon: "fa-hospital" },
+            { title: "ফায়ার সার্ভিস হেডকোয়ার্টার", num: "02223355555", type: "Fire", loc: "Dhaka", cat: "ফায়ার", icon: "fa-fire" },
+
+            // --- চট্টগ্রাম (Ctg) ---
+            { title: "সিএমপি কন্ট্রোল রুম", num: "01320050888", type: "Police", loc: "Ctg", cat: "পুলিশ", icon: "fa-shield-alt" },
+            { title: "চমেক হাসপাতাল (Chittagong)", num: "02333361940", type: "Health", loc: "Ctg", cat: "হাসপাতাল", icon: "fa-hospital-alt" },
+            { title: "চট্টগ্রাম জেনারেল হাসপাতাল", num: "02333361517", type: "Health", loc: "Ctg", cat: "হাসপাতাল", icon: "fa-hospital" },
+            { title: "রেড ক্রিসেন্ট হাসপাতাল (Ctg)", num: "02333360802", type: "Health", loc: "Ctg", cat: "হাসপাতাল", icon: "fa-plus-square" },
+            { title: "চট্টগ্রাম ট্রাফিক হেল্প", num: "01320051399", type: "Police", loc: "Ctg", cat: "পুলিশ", icon: "fa-traffic-light" },
+            { title: "চট্টগ্রাম ফায়ার সার্ভিস", num: "01730336622", type: "Fire", loc: "Ctg", cat: "ফায়ার", icon: "fa-fire-extinguisher" },
+
+            // --- রাজশাহী (Rajshahi) ---
+            { title: "আরএমপি কন্ট্রোল রুম", num: "01320060999", type: "Police", loc: "Rajshahi", cat: "পুলিশ", icon: "fa-shield-alt" },
+            { title: "রাজশাহী মেডিকেল (RMCH)", num: "02588856001", type: "Health", loc: "Rajshahi", cat: "হাসপাতাল", icon: "fa-hospital" },
+            { title: "রাজশাহী ফায়ার সার্ভিস", num: "01730336644", type: "Fire", loc: "Rajshahi", cat: "ফায়ার", icon: "fa-fire" },
+
+            // --- সিলেট (Sylhet) ---
+            { title: "এসএমপি কন্ট্রোল রুম", num: "01320067299", type: "Police", loc: "Sylhet", cat: "পুলিশ", icon: "fa-shield-alt" },
+            { title: "ওসমানী মেডিকেল হাসপাতাল", num: "0821713667", type: "Health", loc: "Sylhet", cat: "হাসপাতাল", icon: "fa-ambulance" },
+            { title: "সিলেট ফায়ার সার্ভিস", num: "01730336633", type: "Fire", loc: "Sylhet", cat: "ফায়ার", icon: "fa-fire-extinguisher" },
+
+            // --- খুলনা (Khulna) ---
+            { title: "কেএমপি কন্ট্রোল রুম", num: "01320040899", type: "Police", loc: "Khulna", cat: "পুলিশ", icon: "fa-shield-alt" },
+            { title: "খুলনা মেডিকেল কলেজ হাসপাতাল", num: "041760350", type: "Health", loc: "Khulna", cat: "হাসপাতাল", icon: "fa-hospital-user" },
+            { title: "খুলনা সদর ফায়ার স্টেশন", num: "01730336655", type: "Fire", loc: "Khulna", cat: "ফায়ার", icon: "fa-fire" }
+        ];
+
+        let currentCat = 'all';
+
+        function init() {
+            const locSelect = document.getElementById('locFilter');
+            districtList.forEach(d => {
+                locSelect.innerHTML += `<option value="${d.id}">${d.bn}</option>`;
+            });
+            renderCards();
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('serviceGrid');
+            const search = document.getElementById('searchInp').value.toLowerCase();
+            const loc = document.getElementById('locFilter').value;
+            grid.innerHTML = '';
+
+            allServices.forEach(s => {
+                const matchSearch = s.title.toLowerCase().includes(search) || s.loc.toLowerCase().includes(search);
+                const matchCat = currentCat === 'all' || s.type === currentCat;
+                const matchLoc = loc === 'all' || s.loc === loc || s.loc === 'all';
+
+                if (matchSearch && matchCat && matchLoc) {
+                    grid.innerHTML += `
+                        <div class="card ${s.type}">
+                            <div class="icon-box"><i class="fas ${s.icon}"></i></div>
+                            <div class="tag-row">
+                                <span class="tag">${s.cat}</span>
+                                <span class="tag">${s.loc === 'all' ? 'বাংলাদেশ' : s.loc}</span>
+                            </div>
+                            <h3 style="margin-bottom:10px">${s.title}</h3>
+                            <div class="phone-num">${s.num}</div>
+                            <div class="btn-group">
+                                <button class="btn-act btn-copy" onclick="copy('${s.num}')"><i class="fas fa-copy"></i></button>
+                                <a href="tel:${s.num}" class="btn-act btn-call">Call Now</a>
+                                <button class="btn-act btn-share" onclick="shareNum('${s.title}', '${s.num}')"><i class="fas fa-share-alt"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            if(body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        function shareNum(title, num) {
+            const text = `${title}: ${num}\nখুঁজে নিন BD Emergency Hub অ্যাপে।`;
+            if (navigator.share) {
+                navigator.share({ title: title, text: text, url: window.location.href });
+            } else {
+                copy(text);
+                alert("নম্বরটি কপি হয়েছে, এখন শেয়ার করুন!");
+            }
+        }
+
+        function filterCat(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCards();
+        }
+
+        function copy(n) { 
+            navigator.clipboard.writeText(n); 
+            alert("নম্বর কপি করা হয়েছে: " + n); 
+        }
+
+        function toggleModal(show) {
+            document.getElementById('aboutModal').style.display = show ? 'block' : 'none';
+        }
+
+        init();
+    </script>
+</body>
+</html>
